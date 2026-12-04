@@ -1647,8 +1647,8 @@ function ProfileScreen() {
       });
 
       // 서버에 profileImageUrl 저장 (nickname은 @NotBlank 필수값이므로 같이 전송)
-      await patchUserMe({ nickname, bio, profileImageUrl: displayUrl });
-      updateUser({ profileImageUrl: displayUrl });
+      const updatedUser = await patchUserMe({ nickname, bio, profileImageUrl: displayUrl });
+      updateUser({ profileImageUrl: updatedUser?.profileImageUrl ?? displayUrl });
     } catch {
       toast.error('이미지 업로드에 실패했습니다. 잠시 후 다시 시도해주세요.');
     } finally {
